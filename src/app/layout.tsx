@@ -1,4 +1,5 @@
-import { SITE_NAME } from "@/lib/brand";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/brand";
+import { JsonLd } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 import { Bebas_Neue, Roboto_Condensed, Roboto, Permanent_Marker } from "next/font/google";
 import { Header } from "@/components/layout/Header";
@@ -42,10 +43,28 @@ export async function generateMetadata(): Promise<Metadata> {
   const integrationSettings = await fetchIntegrationSettings();
   const favicon = settings.favicon_url ?? "/favicon.png";
 
+  const defaultTitle = `${SITE_NAME} — Stream Different. No Limits.`;
+
   return {
-    title: `${SITE_NAME} — Stream Different. No Limits.`,
-    description:
-      "Movies. TV shows. Live TV. Originals. No limits. Just nonstop entertainment.",
+    metadataBase: new URL(SITE_URL),
+    // Pages set just their own name ("Pricing"); the template adds the brand.
+    title: { default: defaultTitle, template: `%s | ${SITE_NAME}` },
+    description: SITE_DESCRIPTION,
+    applicationName: SITE_NAME,
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title: defaultTitle,
+      description: SITE_DESCRIPTION,
+      locale: "en_US",
+      images: [{ url: "/images/og-default.png", width: 1200, height: 630, alt: SITE_NAME }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: defaultTitle,
+      description: SITE_DESCRIPTION,
+      images: ["/images/og-default.png"],
+    },
     icons: {
       icon: favicon,
       shortcut: favicon,
@@ -75,6 +94,29 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fontHeading.variable} ${fontUi.variable} ${fontBody.variable} ${fontAccent.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-text-primary font-body">
+        <JsonLd
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: SITE_NAME,
+              url: SITE_URL,
+              logo: `${SITE_URL}/images/sync-logo-2x.png`,
+              contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "support@lets-sync.com" },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: SITE_NAME,
+              url: SITE_URL,
+              potentialAction: {
+                "@type": "SearchAction",
+                target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
+                "query-input": "required name=search_term_string",
+              },
+            },
+          ]}
+        />
         <GoogleAnalytics measurementId={integrationSettings.google_analytics_id} />
         <AuthProvider>
           <FavoritesProvider>

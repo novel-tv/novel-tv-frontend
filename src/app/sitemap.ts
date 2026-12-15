@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { apiFetch } from "@/lib/api";
+import { SITE_URL } from "@/lib/brand";
 import type { PaginatedResponse } from "@/lib/catalog-types";
-
-const SITE_URL = "https://lets-sync.com";
 
 // Public, SEO-relevant pages only — excludes anything user-specific or
 // requiring auth (dashboard, my-list, checkout/*, reset-password,
-// verify-email, notifications), the same scoping a WordPress/Rank Math
+// verify-email, notifications) and pages with nothing to index (login,
+// register, search results), the same scoping a WordPress/Rank Math
 // sitemap applies by only listing publicly indexable content.
 const STATIC_ROUTES: {
   path: string;
@@ -19,14 +19,11 @@ const STATIC_ROUTES: {
   { path: "/live-tv", changeFrequency: "daily", priority: 0.8 },
   { path: "/originals", changeFrequency: "weekly", priority: 0.8 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/search", changeFrequency: "monthly", priority: 0.5 },
   { path: "/about", changeFrequency: "monthly", priority: 0.5 },
   { path: "/contact-us", changeFrequency: "monthly", priority: 0.5 },
   { path: "/help-center", changeFrequency: "monthly", priority: 0.5 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms-of-use", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/login", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/register", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 type SlugEntry = { slug: string; published_at: string | null };

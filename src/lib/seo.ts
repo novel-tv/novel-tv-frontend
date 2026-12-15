@@ -1,0 +1,117 @@
+import type { Metadata } from "next";
+import { SITE_NAME, SITE_URL } from "./brand";
+import type { CastMember, Director } from "./catalog-types";
+import type { Movie } from "./movies";
+import type { Series } from "./series";
+
+export const DEFAULT_SHARE_IMAGE = "/images/og-default.png";
+
+/** Cuts text to a search-snippet length on a word boundary. */
+export function truncate(text: string | null | undefined, max = 160): string | undefined {
+  if (!text) return undefined;
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : cut.length)}…`;
+}
+
+export function absoluteUrl(path: string): string {
+  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+/** ISO 8601 duration, e.g. 113 → "PT1H53M". */
+function isoDuration(minutes: number | null): string | undefined {
+  if (!minutes) return undefined;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return `PT${hours ? `${hours}H` : ""}${rest ? `${rest}M` : ""}`;
+}
+
+function people(list: (Director | CastMember)[] | undefined) {
+  if (!list?.length) return undefined;
+  return list.map((person) => ({ "@type": "Person", name: person.name }));
+}
+
+function images(...urls: (string | null | undefined)[]): string[] | undefined {
+  const list = urls.filter((url): url is string => Boolean(url));
+  return list.length ? list : undefined;
+}
+
+/** Title, description, link previews and canonical URL for a movie or series page. */
+export function titleMetadata(
+  item: Movie | Series,
+  options: { path: string; year: number | null; ogType: "video.movie" | "video.tv_show" },
+): Metadata {
+  const title = options.year ? `${item.title} (${options.year})` : item.title;
+  const description =
+    truncate(item.synopsis) ?? `Watch ${item.title} on ${SITE_NAME}. Movies, TV shows, live TV and originals.`;
+  // Falls back to the site-wide share image, because a page's own
+  // openGraph replaces the layout's rather than merging with it.
+  const image = item.backdrop_url ?? item.poster_url ?? DEFAULT_SHARE_IMAGE;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: options.path },
+    openGraph: {
+      type: options.ogType,
+      url: options.path,
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      siteName: SITE_NAME,
+      images: [{ url: image, alt: item.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      images: [image],
+    },
+  };
+}
+
+export function movieJsonLd(movie: Movie): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Movie",
+    name: movie.title,
+    url: absoluteUrl(`/movies/${movie.slug}`),
+    description: movie.synopsis ?? undefined,
+    image: images(movie.poster_url, movie.backdrop_url),
+    dateCreated: movie.release_year ? String(movie.release_year) : undefined,
+    duration: isoDuration(movie.runtime_minutes),
+    contentRating: movie.certification ?? undefined,
+    genre: movie.genres?.map((genre) => genre.name),
+    inLanguage: movie.languages?.map((language) => language.code),
+    countryOfOrigin: movie.country ? { "@type": "Country", name: movie.country.name } : undefined,
+    director: people(movie.directors),
+    actor: people(movie.cast),
+    trailer: movie.trailer_url ? { "@type": "VideoObject", name: `${movie.title} trailer`, embedUrl: movie.trailer_url } : undefined,
+  };
+}
+
+export function seriesJsonLd(series: Series): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TVSeries",
+    name: series.title,
+    url: absoluteUrl(`/series/${series.slug}`),
+    description: series.synopsis ?? undefined,
+    image: images(series.poster_url, series.backdrop_url),
+    startDate: series.first_air_year ? String(series.first_air_year) : undefined,
+    contentRating: series.certification ?? undefined,
+    genre: series.genres?.map((genre) => genre.name),
+    inLanguage: series.languages?.map((language) => language.code),
+    countryOfOrigin: series.country ? { "@type": "Country", name: series.country.name } : undefined,
+    director: people(series.directors),
+    actor: people(series.cast),
+    numberOfSeasons: series.seasons?.length || undefined,
+    containsSeason: series.seasons?.map((season) => ({
+      "@type": "TVSeason",
+      seasonNumber: season.number,
+      name: season.title ?? `Season ${season.number}`,
+      url: absoluteUrl(`/series/${series.slug}/season/${season.number}`),
+      numberOfEpisodes: season.episodes?.length || undefined,
+    })),
+  };
+}

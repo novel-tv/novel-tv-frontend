@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/brand";
 import { fetchSiteSettings } from "@/lib/site-settings";
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
@@ -23,6 +24,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     },
     // Lets search engines auto-discover the sitemap (src/app/sitemap.ts)
     // without waiting on a manual Search Console submission.
-    sitemap: "https://lets-sync.com/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
