@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Loader2, Tag, X } from "lucide-react";
 import {
+  billingPeriodLabel,
   changeSubscriptionPlan,
   fetchCurrentSubscription,
   fetchSubscriptionPlans,
@@ -294,7 +295,7 @@ export default function PricingPage() {
                       <span>${plan.price.toFixed(2)}</span>
                     )}
                     <span className="font-body text-base font-normal text-text-secondary">
-                      /{plan.billing_interval === "yearly" ? "year" : "month"}
+                      /{billingPeriodLabel(plan)}
                     </span>
                   </p>
 

@@ -5,13 +5,28 @@ export type SubscriptionPlan = {
   name: string;
   slug: string;
   price: number;
-  billing_interval: "monthly" | "yearly";
+  billing_interval: "monthly" | "semiannual" | "yearly";
+  /** Added with the 6-month plans; older API versions omit it. */
+  billing_period_label?: string;
   max_screens: number;
   quality_cap: "sd" | "hd" | "full_hd" | "uhd_4k";
   trial_duration: number;
   trial_duration_unit: "minutes" | "hours" | "days";
   trial_label: string | null;
 };
+
+const PERIOD_LABELS: Record<SubscriptionPlan["billing_interval"], string> = {
+  monthly: "month",
+  semiannual: "6 months",
+  yearly: "year",
+};
+
+/** "month", "6 months" or "year", shown after a price as "$160 / 6 months". */
+export function billingPeriodLabel(
+  plan: Pick<SubscriptionPlan, "billing_interval" | "billing_period_label">,
+): string {
+  return plan.billing_period_label ?? PERIOD_LABELS[plan.billing_interval] ?? "month";
+}
 
 export type GatewayAvailability = { stripe: boolean; paypal: boolean };
 

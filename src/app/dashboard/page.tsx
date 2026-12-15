@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { LogOut, Mail, User as UserIcon, CalendarDays, KeyRound, CreditCard, AlertTriangle, X } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
-import { fetchCurrentSubscription, type CurrentSubscription } from "@/lib/subscriptions";
+import { billingPeriodLabel, fetchCurrentSubscription, type CurrentSubscription } from "@/lib/subscriptions";
 import { requestAccountDeletion } from "@/lib/account";
 import { ApiError } from "@/lib/api";
 
@@ -150,7 +150,7 @@ export default function DashboardPage() {
                   <CreditCard size={16} className="text-text-muted" />
                   <p className="font-body text-sm text-text-primary">
                     {subscription.plan.name} — ${subscription.plan.price.toFixed(2)}/
-                    {subscription.plan.billing_interval === "yearly" ? "year" : "month"}
+                    {billingPeriodLabel(subscription.plan)}
                   </p>
                   <span className="rounded-full bg-primary/15 px-2 py-0.5 font-ui text-xs font-bold uppercase tracking-wide text-primary">
                     {STATUS_LABELS[subscription.status]}
