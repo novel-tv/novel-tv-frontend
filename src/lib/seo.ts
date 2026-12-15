@@ -156,3 +156,80 @@ export function plansJsonLd(plans: SubscriptionPlan[]): Record<string, unknown> 
     })),
   };
 }
+
+/**
+ * Metadata for a regular public page: its own title, description,
+ * canonical URL and share tags (with the default share image, since a
+ * page's openGraph replaces the layout's).
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      url: path,
+      siteName: SITE_NAME,
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      images: [DEFAULT_SHARE_IMAGE],
+    },
+  };
+}
+
+/** For account, checkout and sign-in pages: a title, but kept out of search results. */
+export function privatePageMetadata(title: string): Metadata {
+  return { title, robots: { index: false, follow: false } };
+}
+
+/** Metadata for a season or episode page, from its series (null if not found). */
+export function episodeMetadata(
+  series: Series,
+  seasonNumber: number,
+  episodeNumber?: number,
+): Metadata | null {
+  const season = series.seasons?.find((s) => s.number === seasonNumber);
+  if (!season) return null;
+
+  const episode = episodeNumber === undefined ? undefined : season.episodes?.find((e) => e.number === episodeNumber);
+  if (episodeNumber !== undefined && !episode) return null;
+
+  const path = `/series/${series.slug}/season/${seasonNumber}${episode ? `/episode/${episode.number}` : ""}`;
+  const title = episode
+    ? `${series.title} S${seasonNumber} E${episode.number}: ${episode.title}`
+    : `${series.title}: ${season.title ?? `Season ${seasonNumber}`}`;
+  const description =
+    truncate(episode?.overview ?? season.overview ?? series.synopsis) ??
+    `Watch ${series.title} season ${seasonNumber} on ${SITE_NAME}.`;
+  const image = episode?.still_url ?? series.backdrop_url ?? series.poster_url ?? DEFAULT_SHARE_IMAGE;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: episode ? "video.episode" : "video.tv_show",
+      url: path,
+      siteName: SITE_NAME,
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      images: [{ url: image }],
+    },
+    twitter: { card: "summary_large_image", title: `${title} | ${SITE_NAME}`, description, images: [image] },
+  };
+}

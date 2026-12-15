@@ -89,6 +89,7 @@ export default function HelpCenterPage() {
               <div key={item.question}>
                 <button
                   onClick={() => setOpenIndex(open ? null : i)}
+                  aria-expanded={open}
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                 >
                   <span className="font-ui text-sm font-semibold text-text-primary">
@@ -101,11 +102,11 @@ export default function HelpCenterPage() {
                     }`}
                   />
                 </button>
-                {open && (
-                  <p className="px-5 pb-4 font-body text-sm text-text-secondary">
-                    {item.answer}
-                  </p>
-                )}
+                {/* Always in the HTML (hidden when closed) so search engines
+                    and answer engines can read every answer. */}
+                <p hidden={!open} className="px-5 pb-4 font-body text-sm text-text-secondary">
+                  {item.answer}
+                </p>
               </div>
             );
           })}
