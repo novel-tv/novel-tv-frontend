@@ -27,15 +27,10 @@ export type ContentPlayerProps = {
   screenLimitMessage?: string | null;
 };
 
-const demoYoutubeId = process.env.NEXT_PUBLIC_DEMO_VIDEO_YOUTUBE_ID?.trim() || null;
-
 /**
  * Shared video area for movie/episode detail pages. Prefers a real Mux
- * playback ID when one exists; otherwise, in dev, falls back to a single
- * shared YouTube placeholder (NEXT_PUBLIC_DEMO_VIDEO_YOUTUBE_ID) so access
- * gating, watch history, etc. can be exercised end-to-end before the client
- * delivers real video. Unset that env var to fall back to a plain
- * "Preview not available" placeholder (the production-safe default).
+ * playback ID when one exists; otherwise shows a "Preview not available"
+ * placeholder.
  */
 export function ContentPlayer({
   canWatch,
@@ -117,22 +112,6 @@ export function ContentPlayer({
         allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
         allowFullScreen
       />
-    );
-  }
-
-  if (demoYoutubeId) {
-    return (
-      <>
-        <iframe
-          src={`https://www.youtube.com/embed/${demoYoutubeId}`}
-          style={{ width: "100%", height: "100%", border: "none" }}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-        />
-        <span className="absolute left-3 top-3 rounded bg-black/70 px-2 py-0.5 font-ui text-[10px] font-bold uppercase tracking-wide text-text-primary backdrop-blur-sm">
-          Demo Preview
-        </span>
-      </>
     );
   }
 
