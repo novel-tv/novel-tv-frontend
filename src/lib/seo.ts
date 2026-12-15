@@ -3,6 +3,7 @@ import { SITE_NAME, SITE_URL } from "./brand";
 import type { CastMember, Director } from "./catalog-types";
 import type { Movie } from "./movies";
 import type { Series } from "./series";
+import { billingPeriodLabel, type SubscriptionPlan } from "./subscriptions";
 
 export const DEFAULT_SHARE_IMAGE = "/images/og-default.png";
 
@@ -112,6 +113,46 @@ export function seriesJsonLd(series: Series): Record<string, unknown> {
       name: season.title ?? `Season ${season.number}`,
       url: absoluteUrl(`/series/${series.slug}/season/${season.number}`),
       numberOfEpisodes: season.episodes?.length || undefined,
+    })),
+  };
+}
+
+const ISO_PERIOD: Record<SubscriptionPlan["billing_interval"], string> = {
+  monthly: "P1M",
+  semiannual: "P6M",
+  yearly: "P1Y",
+};
+
+/** "Basic $50/month (3 screens)", for descriptions and answer engines. */
+export function planSummary(plan: SubscriptionPlan): string {
+  const price = Number.isInteger(plan.price) ? plan.price.toFixed(0) : plan.price.toFixed(2);
+  return `${plan.name} $${price}/${billingPeriodLabel(plan)} (${plan.max_screens} screen${plan.max_screens === 1 ? "" : "s"})`;
+}
+
+/** The subscription as a schema.org Product with one recurring Offer per plan. */
+export function plansJsonLd(plans: SubscriptionPlan[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${SITE_NAME} streaming subscription`,
+    description: "Movies, TV shows, live TV and originals on every device.",
+    brand: { "@type": "Brand", name: SITE_NAME },
+    url: absoluteUrl("/pricing"),
+    image: absoluteUrl(DEFAULT_SHARE_IMAGE),
+    offers: plans.map((plan) => ({
+      "@type": "Offer",
+      name: `${SITE_NAME} ${plan.name}`,
+      description: `${plan.max_screens} screens at once${plan.trial_label ? `, ${plan.trial_label} free trial` : ""}`,
+      price: plan.price.toFixed(2),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl("/pricing"),
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: plan.price.toFixed(2),
+        priceCurrency: "USD",
+        billingDuration: ISO_PERIOD[plan.billing_interval],
+      },
     })),
   };
 }
