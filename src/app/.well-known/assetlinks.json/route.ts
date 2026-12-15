@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 
-// Served at https://www.novel-network.com/.well-known/assetlinks.json —
+// Served at https://lets-sync.com/.well-known/assetlinks.json —
 // Android checks this before trusting the app's intent-filter
 // (mobile/android/app/src/main/AndroidManifest.xml) to open links like
-// /dashboard or /reset-password in the Novel TV app instead of a browser.
+// /dashboard or /reset-password in the SYNC app instead of a browser.
 // A route handler (rather than a static file under public/) guarantees the
-// right content-type on Vercel for this exact path.
+// right content-type on any host for this exact path.
 //
 // The fingerprint below is the Flutter *debug* keystore's (android/app's
 // release build type still signs with the debug key — see

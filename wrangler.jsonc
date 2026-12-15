@@ -1,0 +1,19 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	// Must match the Worker name in the Cloudflare dashboard (Workers Builds).
+	"name": "novel-tv-frontend",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"images": {
+		// Next.js <Image> optimization via Cloudflare Images
+		"binding": "IMAGES"
+	},
+	"observability": {
+		"enabled": true
+	}
+}

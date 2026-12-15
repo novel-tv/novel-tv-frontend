@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_NAME } from "@/lib/brand";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -111,7 +112,7 @@ export default function OriginalsPage() {
               </h1>
 
               <p className="mt-5 max-w-md font-body text-base text-text-secondary sm:text-lg">
-                Only on Novel TV. Exclusive series and films you won&apos;t
+                Only on {SITE_NAME}. Exclusive series and films you won&apos;t
                 find anywhere else.
               </p>
 
@@ -168,11 +169,11 @@ export default function OriginalsPage() {
         </section>
         {/* ====================== Hero Section: End ====================== */}
 
-        {/* =================== Novel TV Originals Section: Start =================== */}
+        {/* =================== Originals Section: Start =================== */}
         <section id="originals-catalog" className="mx-auto max-w-360 px-4 py-8 sm:px-6 lg:px-10">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-ui text-xl font-semibold text-text-primary sm:text-2xl">
-              Novel TV Originals
+              {SITE_NAME} Originals
             </h2>
           </div>
 
@@ -199,7 +200,7 @@ export default function OriginalsPage() {
             </div>
           )}
         </section>
-        {/* ==================== Novel TV Originals Section: End ==================== */}
+        {/* ==================== Originals Section: End ==================== */}
       </div>
 
       {/* Mobile app-style bottom nav — page-scoped for now; move into the

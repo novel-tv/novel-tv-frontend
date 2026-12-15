@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_NAME } from "@/lib/brand";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -110,10 +111,10 @@ function RegisterForm() {
         <div className="w-full max-w-md rounded-xl border border-border bg-surface p-8 text-center shadow-md">
           <Link href="/" className="mx-auto flex w-fit items-center justify-center">
             <Image
-              src="/images/novel-tv-logo.png"
-              alt="Novel TV"
-              width={500}
-              height={228}
+              src="/images/sync-logo-2x.png"
+              alt={SITE_NAME}
+              width={1022}
+              height={456}
               className="h-10 w-auto"
             />
           </Link>
@@ -151,10 +152,10 @@ function RegisterForm() {
       <div className="w-full max-w-md rounded-xl border border-border bg-surface p-8 shadow-md">
         <Link href="/" className="mx-auto flex w-fit items-center">
           <Image
-            src="/images/novel-tv-logo.png"
-            alt="Novel TV"
-            width={500}
-            height={228}
+            src="/images/sync-logo-2x.png"
+            alt={SITE_NAME}
+            width={1022}
+            height={456}
             className="h-10 w-auto"
           />
         </Link>
@@ -163,7 +164,7 @@ function RegisterForm() {
           Create Account
         </h1>
         <p className="mt-1 text-center font-body text-sm text-text-secondary">
-          Join Novel TV and start streaming in minutes.
+          Join {SITE_NAME} and start streaming in minutes.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">

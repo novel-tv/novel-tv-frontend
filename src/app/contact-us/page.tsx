@@ -12,7 +12,7 @@ const contactMethods = [
   {
     icon: Mail,
     title: "Email Support",
-    detail: "support@noveltv.com",
+    detail: "support@lets-sync.com",
     subtext: "We usually reply within 24 hours.",
   },
   {

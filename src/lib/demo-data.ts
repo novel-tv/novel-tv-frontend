@@ -1,3 +1,5 @@
+import { SITE_NAME } from "@/lib/brand";
+
 // Demo/placeholder data — will be replaced by API responses.
 
 export const mainNavLinks = [
@@ -59,14 +61,14 @@ export type ChannelRow = {
 
 export const liveChannels: ChannelRow[] = [
   {
-    id: "novel-tv",
-    name: "NOVEL TV",
-    logo: "/images/novel-tv-logo.png",
+    id: "sync",
+    name: SITE_NAME,
+    logo: "/images/sync-logo.png",
     slots: [
-      { title: "The Novel Network", live: true },
-      { title: "Novel Sports", subtitle: "Live Games & Highlights", live: true },
-      { title: "Novel News", subtitle: "News That Hits Different", live: true },
-      { title: "Novel Comedy", subtitle: "Laugh On Demand", live: true },
+      { title: `The ${SITE_NAME} Network`, live: true },
+      { title: `${SITE_NAME} Sports`, subtitle: "Live Games & Highlights", live: true },
+      { title: `${SITE_NAME} News`, subtitle: "News That Hits Different", live: true },
+      { title: `${SITE_NAME} Comedy`, subtitle: "Laugh On Demand", live: true },
     ],
   },
   {
@@ -155,15 +157,15 @@ export type GuideChannel = {
 
 export const guideChannels: GuideChannel[] = [
   {
-    id: "novel-tv",
-    name: "NOVEL TV",
+    id: "sync",
+    name: SITE_NAME,
     number: "101",
-    logo: "/images/novel-tv-logo.png",
+    logo: "/images/sync-logo.png",
     slots: [
-      { title: "The Novel Network", subtitle: "7:00 PM - 8:00 PM", span: 2 },
-      { title: "Novel Sports", subtitle: "Live Games & Highlights", span: 1 },
-      { title: "Novel News", subtitle: "News That Hits Different", span: 1 },
-      { title: "Novel Comedy", subtitle: "Laugh On Demand", span: 1 },
+      { title: `The ${SITE_NAME} Network`, subtitle: "7:00 PM - 8:00 PM", span: 2 },
+      { title: `${SITE_NAME} Sports`, subtitle: "Live Games & Highlights", span: 1 },
+      { title: `${SITE_NAME} News`, subtitle: "News That Hits Different", span: 1 },
+      { title: `${SITE_NAME} Comedy`, subtitle: "Laugh On Demand", span: 1 },
     ],
   },
   {
@@ -364,7 +366,7 @@ export const helpCategories = [
   {
     id: "devices-apps",
     title: "Devices & Apps",
-    description: "Set up Novel TV on your phone, smart TV, or streaming device.",
+    description: `Set up ${SITE_NAME} on your phone, smart TV, or streaming device.`,
   },
   {
     id: "plans",
@@ -375,7 +377,7 @@ export const helpCategories = [
 
 export const faqItems = [
   {
-    question: "How do I start watching Novel TV?",
+    question: `How do I start watching ${SITE_NAME}?`,
     answer:
       "Create an account, choose a subscription plan, and start streaming instantly on the web, or download our iOS/Android app.",
   },
@@ -390,7 +392,7 @@ export const faqItems = [
       "Go to Dashboard → Subscription → Cancel Plan. You'll keep access until the end of your current billing period.",
   },
   {
-    question: "Does Novel TV support offline downloads?",
+    question: `Does ${SITE_NAME} support offline downloads?`,
     answer:
       "Select movies and shows can be downloaded for offline viewing from within the mobile app.",
   },

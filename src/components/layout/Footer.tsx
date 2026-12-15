@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/brand";
 import Link from "next/link";
 import Image from "next/image";
 import { footerLinks } from "@/lib/demo-data";
@@ -45,10 +46,10 @@ export function Footer({ siteSettings }: { siteSettings?: SiteSettings }) {
           <div className="col-span-2 sm:col-span-1 lg:col-span-1">
             <Link href="/" className="inline-flex items-center">
               <Image
-                src={settings.logo_url ?? "/images/novel-tv-logo.png"}
-                alt="Novel TV"
-                width={500}
-                height={228}
+                src={settings.logo_url ?? "/images/sync-logo-2x.png"}
+                alt={SITE_NAME}
+                width={1022}
+                height={456}
                 className="h-14 w-auto sm:h-16"
               />
             </Link>

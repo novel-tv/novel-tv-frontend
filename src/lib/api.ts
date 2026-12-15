@@ -1,6 +1,6 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
 
-const TOKEN_STORAGE_KEY = "novel-tv-token";
+const TOKEN_STORAGE_KEY = "sync-token";
 
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;

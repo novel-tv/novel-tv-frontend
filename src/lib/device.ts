@@ -1,4 +1,4 @@
-const DEVICE_ID_STORAGE_KEY = "novel-tv-device-id";
+const DEVICE_ID_STORAGE_KEY = "sync-device-id";
 
 /**
  * A stable per-browser identifier — generated once and persisted in

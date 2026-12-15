@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_NAME } from "@/lib/brand";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -52,10 +53,10 @@ function ResetPasswordForm() {
       <div className="w-full max-w-md rounded-xl border border-border bg-surface p-8 shadow-md">
         <Link href="/" className="mx-auto flex w-fit items-center">
           <Image
-            src="/images/novel-tv-logo.png"
-            alt="Novel TV"
-            width={500}
-            height={228}
+            src="/images/sync-logo-2x.png"
+            alt={SITE_NAME}
+            width={1022}
+            height={456}
             className="h-10 w-auto"
           />
         </Link>

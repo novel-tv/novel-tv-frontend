@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_NAME } from "@/lib/brand";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -88,10 +89,10 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
       <div className="mx-auto flex max-w-360 items-center gap-6 px-4 py-3 sm:px-6 lg:px-10">
         <Link href="/" className="inline-flex items-center">
           <Image
-            src={logoUrl ?? "/images/novel-tv-logo.png"}
-            alt="Novel TV"
-            width={500}
-            height={228}
+            src={logoUrl ?? "/images/sync-logo-2x.png"}
+            alt={SITE_NAME}
+            width={1022}
+            height={456}
             priority
             className="h-9 w-auto sm:h-10"
           />

@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/brand";
 import { apiFetch } from "./api";
 
 export type SiteSettings = {
@@ -23,7 +24,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   favicon_url: null,
   tagline:
     "Stream unlimited movies, TV shows, and live channels — anytime, anywhere, no limits.",
-  footer_text: "© {year} Novel TV. All Rights Reserved.",
+  footer_text: `© {year} ${SITE_NAME}. All Rights Reserved.`,
   discourage_search_engines: false,
   credit_designer_label: "TASKHUB",
   credit_designer_url: "https://taskhubrecruitmentsolutions.com/",

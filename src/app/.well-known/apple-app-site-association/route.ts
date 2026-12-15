@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 
-// Served at https://www.novel-network.com/.well-known/apple-app-site-association
+// Served at https://lets-sync.com/.well-known/apple-app-site-association
 // (no file extension — iOS fetches this exact path). iOS checks this
 // before trusting the "Associated Domains" entitlement
 // (mobile/ios/Runner/Runner.entitlements) to open links like /dashboard or
-// /reset-password in the Novel TV app instead of Safari.
+// /reset-password in the SYNC app instead of Safari.
 //
 // TODO: "TEAMID" below is a placeholder — replace it with the real Apple
 // Developer Team ID (Apple Developer > Membership) before this does

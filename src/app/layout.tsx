@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/brand";
 import type { Metadata } from "next";
 import { Bebas_Neue, Roboto_Condensed, Roboto, Permanent_Marker } from "next/font/google";
 import { Header } from "@/components/layout/Header";
@@ -42,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const favicon = settings.favicon_url ?? "/favicon.png";
 
   return {
-    title: "Novel TV — Stream Different. No Limits.",
+    title: `${SITE_NAME} — Stream Different. No Limits.`,
     description:
       "Movies. TV shows. Live TV. Originals. No limits. Just nonstop entertainment.",
     icons: {

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { apiFetch } from "@/lib/api";
 import type { PaginatedResponse } from "@/lib/catalog-types";
 
-const SITE_URL = "https://www.novel-network.com";
+const SITE_URL = "https://lets-sync.com";
 
 // Public, SEO-relevant pages only — excludes anything user-specific or
 // requiring auth (dashboard, my-list, checkout/*, reset-password,
